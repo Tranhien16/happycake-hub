@@ -8,7 +8,8 @@
 <style>
 :root{--green:#1f4d3a;--green2:#2b6a4f;--red:#c0392b;--cream:#fbf1dc;--gold:#f2b84b;--brown:#a8643a;--ink:#2a2118}
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;background:var(--green);background-image:radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.4px);background-size:18px 18px;color:var(--cream);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px 16px 32px;max-width:520px;margin:0 auto}
+html{background:var(--green)}
+body{min-height:100vh;background:var(--green);background-image:radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.4px);background-size:18px 18px;color:var(--cream);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding:calc(20px + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)) 16px calc(32px + var(--tg-safe-area-inset-bottom,0px));max-width:520px;margin:0 auto}
 header{text-align:center;padding:6px 0 18px}
 h1{font-size:26px;font-weight:800;letter-spacing:.2px}
 header p{margin-top:4px;color:#cfe3d6;font-size:14px}
@@ -57,7 +58,15 @@ footer{margin-top:22px;text-align:center;font-size:12px;color:#9fc0ad}
 <script>
 (function(){
   var tg=window.Telegram&&Telegram.WebApp;
-  if(tg){try{tg.ready();tg.expand();}catch(e){}}
+  if(tg){
+    try{tg.ready();tg.expand();}catch(e){}
+    try{tg.setHeaderColor&&tg.setHeaderColor('#1f4d3a');tg.setBackgroundColor&&tg.setBackgroundColor('#1f4d3a');}catch(e){}
+    try{tg.disableVerticalSwipes&&tg.disableVerticalSwipes();}catch(e){}
+    try{
+      var mobile=(tg.platform==='android'||tg.platform==='ios');
+      if(mobile&&tg.requestFullscreen&&!tg.isFullscreen){tg.requestFullscreen();}
+    }catch(e){}
+  }
   document.querySelectorAll('a[data-tg]').forEach(function(a){
     a.addEventListener('click',function(e){
       if(tg&&tg.openTelegramLink){e.preventDefault();tg.openTelegramLink(a.href);}
